@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ratnagiri Alphonso Mangoes | Athavale's</title>
+
+    <meta name="description" content="Explore Ratnagiri Alphonso mangoes from Athavale's. Discover our mango collection, available box sizes and product details.">
+
+    <meta name="theme-color" content="#B71924">
+
+    <link rel="icon" type="image/png" href="./assets/favicon-english.png?v=2">
+
+    <meta property="og:type" content="product">
+    <meta property="og:title" content="Ratnagiri Alphonso Mangoes | Athavale's">
+    <meta property="og:description" content="Explore Ratnagiri Alphonso mangoes from Athavale's.">
+    <meta property="og:image" content="assets/hero-mango.png">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="container nav-wrapper">
+
+            <a href="index.html" class="brand-logo">
+                <img
+                    src="assets/logo-english.png"
+                    alt="Athavale's Logo"
+                    id="siteLogo"
+                >
+            </a>
+
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="index.html#products">Products</a>
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+
+            <a href="cart.html" class="cart-link">
+                <span data-i18n="navCart">Cart</span>
+                <span class="cart-count">0</span>
+            </a>
+
+            <!-- LANGUAGE SELECTOR -->
+            <select id="languageSelector" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="hi">हिंदी</option>
+                <option value="mr">मराठी</option>
+            </select>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- PRODUCT DETAILS -->
+        <section class="product-detail-section">
+
+            <div class="container">
+
+                <div class="product-detail-grid">
+
+                    <!-- PRODUCT GALLERY -->
+                    <div class="product-gallery">
+
+                        <div class="gallery-main">
+
+                            <button class="gallery-arrow gallery-prev"
+                                type="button"
+                                aria-label="Previous photo">
+                                &#10094;
+                            </button>
+
+                            <img
+                                src="assets/mango-1.jpg"
+                                alt="Ratnagiri Alphonso Mangoes"
+                                class="main-product-image"
+                                id="mainProductImage"
+                            >
+
+                            <button class="gallery-arrow gallery-next"
+                                type="button"
+                                aria-label="Next photo">
+                                &#10095;
+                            </button>
+
+                        </div>
+
+
+                        <div class="gallery-thumbnails">
+
+                            <button class="thumbnail active" type="button"
+                                data-image="assets/mango-1.jpg">
+                                <img src="assets/mango-1.jpg" alt="Mango photo 1">
+                            </button>
+
+                            <button class="thumbnail" type="button"
+                                data-image="assets/mango-2.jpg">
+                                <img src="assets/mango-2.jpg" alt="Mango photo 2">
+                            </button>
+
+                            <button class="thumbnail" type="button"
+                                data-image="assets/mango-3.jpg">
+                                <img src="assets/mango-3.jpg" alt="Mango photo 3">
+                            </button>
+
+                            <button class="thumbnail" type="button"
+                                data-image="assets/mango-4.jpg">
+                                <img src="assets/mango-4.jpg" alt="Mango photo 4">
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRODUCT INFORMATION -->
+                    <div class="product-detail-info">
+
+                        <p class="product-category">
+                            FRESH FROM RATNAGIRI
+                        </p>
+
+                        <h1>Ratnagiri Alphonso Mangoes</h1>
+
+                        <div class="product-rating">
+                            Customer Favourite
+                        </div>
+
+                        <p class="product-description">
+                            Experience the rich taste, natural sweetness
+                            and beautiful aroma of authentic Ratnagiri
+                            Alphonso mangoes.
+                        </p>
+
+
+                        <!-- QUANTITY SELECTION -->
+                        <div class="quantity-section">
+
+                            <h3>Select Your Box</h3>
+
+                            <div class="quantity-options">
+
+                                <button class="quantity-option active"
+                                    type="button"
+                                    data-price="1200"
+                                    data-quantity="1 Dozen"
+                                    aria-pressed="true">
+                                    1 Dozen
+                                </button>
+
+                                <button class="quantity-option"
+                                    type="button"
+                                    data-price="2200"
+                                    data-quantity="2 Dozen"
+                                    aria-pressed="false">
+                                    2 Dozen
+                                </button>
+
+                                <button class="quantity-option"
+                                    type="button"
+                                    data-price="4000"
+                                    data-quantity="4 Dozen"
+                                    aria-pressed="false">
+                                    4 Dozen
+                                </button>
+
+                                <button class="quantity-option"
+                                    type="button"
+                                    data-price="4800"
+                                    data-quantity="5 Dozen"
+                                    aria-pressed="false">
+                                    5 Dozen
+                                </button>
+
+                                <button class="quantity-option"
+                                    type="button"
+                                    data-price="5500"
+                                    data-quantity="6 Dozen"
+                                    aria-pressed="false">
+                                    6 Dozen
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PRICE -->
+                        <div class="product-price">
+
+                            <span>Price</span>
+
+                            <h2 id="selectedPrice">₹1,200</h2>
+
+                        </div>
+
+
+                        <!-- STOCK -->
+                        <p class="stock-status">
+                            Seasonal Availability
+                        </p>
+
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="product-actions">
+
+                            <button
+                                class="add-cart-btn"
+                                type="button"
+                                id="addToCartBtn">
+                                Add to Cart
+                            </button>
+
+                            <button
+                                class="buy-now-btn"
+                                type="button"
+                                id="buyNowBtn">
+                                Buy Now
+                            </button>
+
+                        </div>
+
+
+                        <p class="delivery-note">
+                            Free delivery available in Badlapur.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT THIS PRODUCT -->
+        <section class="product-about-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p>KNOW YOUR MANGOES</p>
+
+                    <h2>About This Product</h2>
+
+                    <span>
+                        Discover the story behind our Ratnagiri Alphonso mangoes.
+                    </span>
+
+                </div>
+
+
+                <div class="product-about-content">
+
+                    <h3>Our Roots – Adivare, Ratnagiri</h3>
+
+                    <p>
+                        Our journey begins in our very own mango orchard
+                        in Adivare, a village in Ratnagiri, Maharashtra.
+                    </p>
+
+                    <p>
+                        Every year, we grow our Alphonso mangoes in our
+                        own orchard. From carefully packing the mangoes
+                        to arranging their transportation, we personally
+                        look after every step of the journey.
+                    </p>
+
+                    <p>
+                        At Athavale's, we take pride in bringing the
+                        harvest from our own orchard to our customers.
+                    </p>
+
+                    <h3>Our Orchard Location</h3>
+
+                    <p>
+                        A glimpse of the place where our mango journey begins.
+                    </p>
+
+
+                    <!-- ADIVARE GEOGRAPHICAL MAP -->
+                    <div class="adivare-map-wrapper"
+                        style="width: 100%; margin-top: 25px; overflow: hidden; border-radius: 12px; border: 1px solid #DCCBB2;">
+
+                        <iframe
+                            src="https://www.google.com/maps?q=Adivare%2C%20Rajapur%2C%20Ratnagiri%2C%20Maharashtra%2C%20India&output=embed"
+                            title="Geographical map of Adivare, Ratnagiri"
+                            width="100%"
+                            height="400"
+                            style="border: 0; display: block;"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+
+
+                    <p style="margin-top: 15px; text-align: center;">
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Adivare%2C%20Rajapur%2C%20Ratnagiri%2C%20Maharashtra%2C%20India"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Explore Adivare on Google Maps
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER REVIEWS -->
+        <section class="reviews-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p>YOUR EXPERIENCE MATTERS</p>
+
+                    <h2>Customer Reviews</h2>
+
+                    <span>
+                        Share your experience with Athavale's.
+                    </span>
+
+                </div>
+
+
+                <!-- REVIEW SUBMISSION FORM -->
+                <div class="review-form">
+
+                    <h3>Write a Review</h3>
+
+                    <form id="customerReviewForm">
+
+                        <div class="form-group">
+
+                            <label for="reviewName">Your Name</label>
+
+                            <input
+                                type="text"
+                                id="reviewName"
+                                placeholder="Enter your name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="reviewRating">Your Rating</label>
+
+                            <select id="reviewRating" required>
+
+                                <option value="">Select rating</option>
+                                <option value="5">★★★★★ - Excellent</option>
+                                <option value="4">★★★★ - Very Good</option>
+                                <option value="3">★★★ - Good</option>
+                                <option value="2">★★ - Average</option>
+                                <option value="1">★ - Poor</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="reviewMessage">Your Review</label>
+
+                            <textarea
+                                id="reviewMessage"
+                                rows="5"
+                                placeholder="Share your experience..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="add-cart-btn">
+                            Submit Review
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- APPROVED CUSTOMER REVIEWS -->
+                <div class="customer-reviews-list">
+                    <!-- Actual approved customer reviews will be added here. -->
+                </div>
+
+
+                <!-- SHOW WHEN THERE ARE NO APPROVED REVIEWS -->
+                <div class="no-reviews-message">
+                    <p>Customer reviews will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>© 2027 Athavale's. All Rights Reserved.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
