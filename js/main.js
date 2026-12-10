@@ -59,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
             selectBox: "Select Your Box",
             dozen: "Dozen",
             price: "Price",
+            priceNotAnnounced: "Price yet to be announced",
             seasonal: "Seasonal Availability",
             addCart: "Add to Cart",
             addedCart: "Added to Cart!",
@@ -101,6 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
             orderSummary: "Order Summary",
             subtotal: "Subtotal",
             delivery: "Delivery",
+            deliveryCharges: "Delivery Charges",
             toConfirm: "To be confirmed",
             total: "Total",
             proceedCheckout: "Proceed to Checkout",
@@ -123,7 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
             yourOrder: "Your Order",
             cartItemsAppear: "Your cart items will appear here.",
             freeDelivery: "Free Delivery",
-            chargesConfirm: "Charges to be confirmed",
+            chargesConfirm: "To be confirmed",
             cartEmptyAlert: "Your cart is empty.",
             selectQuantityAlert: "Please select a box quantity first.",
             validQuantityAlert: "Please select a valid box quantity.",
@@ -182,6 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
             selectBox: "अपना बॉक्स चुनें",
             dozen: "दर्जन",
             price: "कीमत",
+            priceNotAnnounced: "कीमत की घोषणा होना बाकी है",
             seasonal: "मौसमी उपलब्धता",
             addCart: "कार्ट में जोड़ें",
             addedCart: "कार्ट में जोड़ दिया!",
@@ -224,6 +227,7 @@ document.addEventListener("DOMContentLoaded", function () {
             orderSummary: "ऑर्डर का सारांश",
             subtotal: "उप-कुल",
             delivery: "डिलीवरी",
+            deliveryCharges: "डिलीवरी शुल्क",
             toConfirm: "पुष्टि की जानी है",
             total: "कुल राशि",
             proceedCheckout: "चेकआउट के लिए आगे बढ़ें",
@@ -246,7 +250,7 @@ document.addEventListener("DOMContentLoaded", function () {
             yourOrder: "आपका ऑर्डर",
             cartItemsAppear: "आपके कार्ट के उत्पाद यहाँ दिखाई देंगे।",
             freeDelivery: "मुफ्त डिलीवरी",
-            chargesConfirm: "डिलीवरी शुल्क की पुष्टि की जाएगी",
+            chargesConfirm: "पुष्टि की जानी है",
             cartEmptyAlert: "आपका कार्ट खाली है।",
             selectQuantityAlert: "कृपया पहले बॉक्स की मात्रा चुनें।",
             validQuantityAlert: "कृपया सही बॉक्स मात्रा चुनें।",
@@ -305,6 +309,7 @@ document.addEventListener("DOMContentLoaded", function () {
             selectBox: "तुमची पेटी निवडा",
             dozen: "डझन",
             price: "किंमत",
+            priceNotAnnounced: "किंमत लवकरच जाहीर केली जाईल",
             seasonal: "हंगामी उपलब्धता",
             addCart: "कार्टमध्ये जोडा",
             addedCart: "कार्टमध्ये जोडले!",
@@ -347,6 +352,7 @@ document.addEventListener("DOMContentLoaded", function () {
             orderSummary: "ऑर्डरचा तपशील",
             subtotal: "एकूण उपरक्कम",
             delivery: "डिलिव्हरी",
+            deliveryCharges: "डिलिव्हरी शुल्क",
             toConfirm: "पुष्टी करणे बाकी",
             total: "एकूण रक्कम",
             proceedCheckout: "चेकआउटसाठी पुढे जा",
@@ -369,7 +375,7 @@ document.addEventListener("DOMContentLoaded", function () {
             yourOrder: "तुमची ऑर्डर",
             cartItemsAppear: "तुमच्या कार्टमधील उत्पादने येथे दिसतील.",
             freeDelivery: "मोफत डिलिव्हरी",
-            chargesConfirm: "डिलिव्हरी शुल्काची पुष्टी केली जाईल",
+            chargesConfirm: "पुष्टी करणे बाकी",
             cartEmptyAlert: "तुमचा कार्ट रिकामा आहे.",
             selectQuantityAlert: "कृपया आधी पेटीची संख्या निवडा.",
             validQuantityAlert: "कृपया योग्य पेटीची संख्या निवडा.",
@@ -437,6 +443,7 @@ document.addEventListener("DOMContentLoaded", function () {
         setText(".product-description", "productDescriptionFull");
         setText(".quantity-section h3", "selectBox");
         setText(".product-price span", "price");
+        setText("#selectedPrice", "priceNotAnnounced");
         setText(".stock-status", "seasonal");
         setText("#addToCartBtn", "addCart");
         setText("#buyNowBtn", "buyNow");
@@ -578,20 +585,14 @@ document.addEventListener("DOMContentLoaded", function () {
             setText("#checkoutForm button[type='submit']", "continueOrder");
             setText(".checkout-order-summary h2", "yourOrder");
 
+            // Only one direct summary row remains: Delivery Charges.
+            // Product rows inside checkoutItems are not selected here.
             const checkoutDeliveryLabel = document.querySelector(
-                ".checkout-order-summary .summary-row:nth-of-type(2) span"
+                ".checkout-order-summary > .summary-row span"
             );
 
             if (checkoutDeliveryLabel) {
-                checkoutDeliveryLabel.textContent = t("delivery");
-            }
-
-            const checkoutSubtotalLabel = document.querySelector(
-                ".checkout-order-summary .summary-row:nth-of-type(1) span"
-            );
-
-            if (checkoutSubtotalLabel) {
-                checkoutSubtotalLabel.textContent = t("subtotal");
+                checkoutDeliveryLabel.textContent = t("deliveryCharges");
             }
 
             setText(".checkout-order-summary .summary-total span", "total");
@@ -702,7 +703,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================
-       QUANTITY & PRICE SELECTION
+       QUANTITY SELECTION
     ===================================== */
 
     const quantityButtons = document.querySelectorAll(".quantity-option");
@@ -710,7 +711,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     quantityButtons.forEach(function (button) {
         button.addEventListener("click", function () {
-            const price = Number(button.dataset.price);
 
             quantityButtons.forEach(function (item) {
                 item.classList.remove("active");
@@ -720,8 +720,8 @@ document.addEventListener("DOMContentLoaded", function () {
             button.classList.add("active");
             button.setAttribute("aria-pressed", "true");
 
-            if (selectedPrice && Number.isFinite(price)) {
-                selectedPrice.textContent = formatPrice(price);
+            if (selectedPrice) {
+                selectedPrice.textContent = t("priceNotAnnounced");
             }
         });
     });
@@ -742,19 +742,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function saveCart(cart) {
         localStorage.setItem("athavalesCart", JSON.stringify(cart));
-    }
-
-
-    /* =====================================
-       PRICE FORMAT
-    ===================================== */
-
-    function formatPrice(price) {
-        return Number(price).toLocaleString("en-IN", {
-            style: "currency",
-            currency: "INR",
-            maximumFractionDigits: 0
-        });
     }
 
 
@@ -788,9 +775,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const selectedQuantity = selectedOption.dataset.quantity;
-        const selectedPriceValue = Number(selectedOption.dataset.price);
 
-        if (!selectedQuantity || !Number.isFinite(selectedPriceValue)) {
+        if (!selectedQuantity) {
             alert(t("validQuantityAlert"));
             return false;
         }
@@ -808,7 +794,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 id: selectedQuantity,
                 name: "Ratnagiri Alphonso Mangoes",
                 box: selectedQuantity,
-                price: selectedPriceValue,
                 quantity: 1,
                 image: "assets/mango-1.jpg"
             });
@@ -890,11 +875,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (emptyCart) emptyCart.style.display = "none";
         if (cartSummary) cartSummary.style.display = "block";
 
-        let subtotal = 0;
-
         cartItemsContainer.innerHTML = cart.map(function (item) {
-            const itemTotal = item.price * item.quantity;
-            subtotal += itemTotal;
 
             return `
                 <div class="cart-item">
@@ -906,7 +887,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <h3>${t("productName")}</h3>
                         <p class="cart-item-box">${translatedQuantity(item.box)}</p>
                         <p class="cart-item-price">
-                            ${formatPrice(item.price)} ${t("perBox")}
+                            ${t("priceNotAnnounced")}
                         </p>
 
                         <div class="cart-quantity-controls">
@@ -926,14 +907,22 @@ document.addEventListener("DOMContentLoaded", function () {
                     </div>
 
                     <div class="cart-item-total">
-                        ${formatPrice(itemTotal)}
+                        ${t("priceNotAnnounced")}
                     </div>
                 </div>
             `;
         }).join("");
 
-        document.getElementById("cartSubtotal").textContent = formatPrice(subtotal);
-        document.getElementById("cartTotal").textContent = formatPrice(subtotal);
+        const cartSubtotalElement = document.getElementById("cartSubtotal");
+        const cartTotalElement = document.getElementById("cartTotal");
+
+        if (cartSubtotalElement) {
+            cartSubtotalElement.textContent = t("priceNotAnnounced");
+        }
+
+        if (cartTotalElement) {
+            cartTotalElement.textContent = t("priceNotAnnounced");
+        }
 
         updateCartCount();
     }
@@ -1001,9 +990,17 @@ document.addEventListener("DOMContentLoaded", function () {
         if (cart.length === 0) {
             checkoutItems.innerHTML = "<p>" + t("cartEmptyAlert") + "</p>";
 
-            if (checkoutSubtotal) checkoutSubtotal.textContent = formatPrice(0);
-            if (checkoutDelivery) checkoutDelivery.textContent = t("toConfirm");
-            if (checkoutTotal) checkoutTotal.textContent = formatPrice(0);
+            if (checkoutSubtotal) {
+                checkoutSubtotal.textContent = t("priceNotAnnounced");
+            }
+
+            if (checkoutDelivery) {
+                checkoutDelivery.textContent = t("toConfirm");
+            }
+
+            if (checkoutTotal) {
+                checkoutTotal.textContent = t("priceNotAnnounced");
+            }
 
             if (checkoutForm) {
                 const submitButton = checkoutForm.querySelector("button[type='submit']");
@@ -1019,26 +1016,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (submitButton) submitButton.disabled = false;
 
-        const subtotal = cart.reduce(function (total, item) {
-            return total + item.price * item.quantity;
-        }, 0);
-
         checkoutItems.innerHTML = cart.map(function (item) {
             return `
                 <div class="summary-row">
                     <span>${t("productName")} (${translatedQuantity(item.box)}) × ${item.quantity}</span>
-                    <strong>${formatPrice(item.price * item.quantity)}</strong>
+                    <strong>${t("priceNotAnnounced")}</strong>
                 </div>
             `;
         }).join("");
 
-        checkoutSubtotal.textContent = formatPrice(subtotal);
+        if (checkoutSubtotal) {
+            checkoutSubtotal.textContent = t("priceNotAnnounced");
+        }
 
         if (checkoutDelivery) {
             checkoutDelivery.textContent = t("toConfirm");
         }
 
-        checkoutTotal.textContent = formatPrice(subtotal);
+        if (checkoutTotal) {
+            checkoutTotal.textContent = t("priceNotAnnounced");
+        }
     }
 
 
@@ -1048,20 +1045,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const pincodeInput = document.getElementById("customerPincode");
 
-    if (pincodeInput) {
-        pincodeInput.addEventListener("input", function () {
-            const pincode = pincodeInput.value.trim();
+    function updateCheckoutDelivery() {
+        if (!checkoutDelivery) return;
 
-            if (pincode.length === 6 && /^[0-9]{6}$/.test(pincode)) {
-                if (pincode === "421503") {
-                    checkoutDelivery.textContent = t("freeDelivery");
-                } else {
-                    checkoutDelivery.textContent = t("chargesConfirm");
-                }
+        const pincode = pincodeInput
+            ? pincodeInput.value.trim()
+            : "";
+
+        if (pincode.length === 6 && /^[0-9]{6}$/.test(pincode)) {
+            if (pincode === "421503") {
+                checkoutDelivery.textContent = t("freeDelivery");
             } else {
-                checkoutDelivery.textContent = t("toConfirm");
+                checkoutDelivery.textContent = t("chargesConfirm");
             }
-        });
+        } else {
+            checkoutDelivery.textContent = t("toConfirm");
+        }
+    }
+
+    if (pincodeInput) {
+        pincodeInput.addEventListener("input", updateCheckoutDelivery);
     }
 
 
@@ -1085,60 +1088,30 @@ document.addEventListener("DOMContentLoaded", function () {
             const address = document.getElementById("customerAddress").value.trim();
             const pincode = document.getElementById("customerPincode").value.trim();
 
-            const subtotal = cart.reduce(function (total, item) {
-                return total + item.price * item.quantity;
-            }, 0);
-
             const deliveryMessage = pincode === "421503"
-                ? t("freeDelivery")
-                : t("chargesConfirm");
+                ? "Free Delivery"
+                : "To be confirmed";
 
-            let orderMessage;
+            let orderMessage = "Hello Athavale's! I would like to place an order.\n\n";
 
-            if (currentLanguage === "mr") {
-                orderMessage = "नमस्कार आठवले's! मला ऑर्डर द्यायची आहे.\n\n";
-                orderMessage += "ग्राहकाची माहिती\n";
-                orderMessage += "नाव: " + name + "\n";
-                orderMessage += "मोबाईल: " + mobile + "\n";
-                orderMessage += "पत्ता: " + address + "\n";
-                orderMessage += "पिन कोड: " + pincode + "\n\n";
-                orderMessage += "ऑर्डरचा तपशील\n";
-            } else if (currentLanguage === "hi") {
-                orderMessage = "नमस्ते आठवले's! मैं ऑर्डर देना चाहता/चाहती हूँ।\n\n";
-                orderMessage += "ग्राहक की जानकारी\n";
-                orderMessage += "नाम: " + name + "\n";
-                orderMessage += "मोबाइल: " + mobile + "\n";
-                orderMessage += "पता: " + address + "\n";
-                orderMessage += "पिन कोड: " + pincode + "\n\n";
-                orderMessage += "ऑर्डर का विवरण\n";
-            } else {
-                orderMessage = "Hello Athavale's! I would like to place an order.\n\n";
-                orderMessage += "CUSTOMER DETAILS\n";
-                orderMessage += "Name: " + name + "\n";
-                orderMessage += "Mobile: " + mobile + "\n";
-                orderMessage += "Address: " + address + "\n";
-                orderMessage += "PIN Code: " + pincode + "\n\n";
-                orderMessage += "ORDER DETAILS\n";
-            }
+            orderMessage += "CUSTOMER DETAILS\n";
+            orderMessage += "Name: " + name + "\n";
+            orderMessage += "Mobile: " + mobile + "\n";
+            orderMessage += "Address: " + address + "\n";
+            orderMessage += "PIN Code: " + pincode + "\n\n";
+
+            orderMessage += "ORDER DETAILS\n";
 
             cart.forEach(function (item) {
-                orderMessage += t("productName") + "\n";
-                orderMessage += t("selectBox") + ": " + translatedQuantity(item.box) + "\n";
+                orderMessage += "Ratnagiri Alphonso Mangoes\n";
+                orderMessage += "Select Your Box: " + item.box + "\n";
                 orderMessage += "Quantity: " + item.quantity + "\n";
-                orderMessage += t("price") + ": " + formatPrice(item.price * item.quantity) + "\n\n";
+                orderMessage += "Price: Price yet to be announced\n\n";
             });
 
-            orderMessage += t("subtotal") + ": " + formatPrice(subtotal) + "\n";
-            orderMessage += t("delivery") + ": " + deliveryMessage + "\n";
-            orderMessage += t("total") + ": " + formatPrice(subtotal) + "\n\n";
-
-            if (currentLanguage === "mr") {
-                orderMessage += "कृपया माझी ऑर्डर निश्चित करा. धन्यवाद!";
-            } else if (currentLanguage === "hi") {
-                orderMessage += "कृपया मेरा ऑर्डर कन्फर्म करें। धन्यवाद!";
-            } else {
-                orderMessage += "Please confirm my order. Thank you!";
-            }
+            orderMessage += "Delivery Charges: " + deliveryMessage + "\n";
+            orderMessage += "Total: Price yet to be announced\n\n";
+            orderMessage += "Please confirm my order. Thank you!";
 
             const whatsappURL =
                 "https://wa.me/919834417914?text=" + encodeURIComponent(orderMessage);
@@ -1172,29 +1145,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             let reviewMessage;
 
-            if (currentLanguage === "mr") {
-                reviewMessage = "नमस्कार आठवले's! मला माझा उत्पादनाबद्दलचा अभिप्राय द्यायचा आहे.\n\n";
-                reviewMessage += "ग्राहकांचा अभिप्राय\n";
-                reviewMessage += "उत्पादन: रत्नागिरी हापूस आंबे\n";
-                reviewMessage += "नाव: " + name + "\n";
-                reviewMessage += "रेटिंग: " + stars + " (" + rating + "/5)\n";
-                reviewMessage += "अभिप्राय: " + review + "\n\nधन्यवाद!";
-            } else if (currentLanguage === "hi") {
-                reviewMessage = "नमस्ते आठवले's! मैं अपने उत्पाद की समीक्षा साझा करना चाहता/चाहती हूँ।\n\n";
-                reviewMessage += "ग्राहक समीक्षा\n";
-                reviewMessage += "उत्पाद: रत्नागिरी हापुस आम\n";
-                reviewMessage += "नाम: " + name + "\n";
-                reviewMessage += "रेटिंग: " + stars + " (" + rating + "/5)\n";
-                reviewMessage += "समीक्षा: " + review + "\n\nधन्यवाद!";
-            } else {
-                reviewMessage = "Hello Athavale's! I would like to share my product review.\n\n";
-                reviewMessage += "CUSTOMER REVIEW\n";
-                reviewMessage += "Product: Ratnagiri Alphonso Mangoes\n";
-                reviewMessage += "Name: " + name + "\n";
-                reviewMessage += "Rating: " + stars + " (" + rating + "/5)\n";
-                reviewMessage += "Review: " + review + "\n\n";
-                reviewMessage += "Thank you!";
-            }
+            reviewMessage = "Hello Athavale's! I would like to share my product review.\n\n";
+            reviewMessage += "CUSTOMER REVIEW\n";
+            reviewMessage += "Product: Ratnagiri Alphonso Mangoes\n";
+            reviewMessage += "Name: " + name + "\n";
+            reviewMessage += "Rating: " + stars + " (" + rating + "/5)\n";
+            reviewMessage += "Review: " + review + "\n\n";
+            reviewMessage += "Thank you!";
 
             const whatsappURL =
                 "https://wa.me/919834417914?text=" +
@@ -1307,5 +1264,6 @@ document.addEventListener("DOMContentLoaded", function () {
     applyTranslations();
     renderCart();
     renderCheckout();
+    updateCheckoutDelivery();
 
 });
